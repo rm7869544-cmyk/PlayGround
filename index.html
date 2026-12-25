@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101a20" />
+  <title>Monsoon City — Indian Life Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game" aria-label="Monsoon City 3D game">
+    <canvas id="world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">MC</div><div><b>MONSOON CITY</b><span>INDIA · OPEN WORLD</span></div></div>
+      <div class="location"><span class="live-dot"></span><div><b id="district">OLD CITY · CHOWK</b><small id="weather">28° · HUMID · CLEAR SKIES</small></div></div>
+      <div class="top-actions"><button class="icon-btn" id="map-toggle" aria-label="Toggle map">⌖</button><button class="icon-btn" id="settings-toggle" aria-label="Settings">⚙</button></div>
+    </header>
+    <section class="hud-left">
+      <div class="profile"><div class="avatar">अ</div><div><b id="player-name">AARAV SHARMA</b><span id="player-state">ON FOOT · EXPLORING</span></div><div class="level">LVL<br><b>03</b></div></div>
+      <div class="wallet"><span>WALLET</span><strong>₹<i id="money">2,450</i></strong><div class="wallet-bar"><i></i></div><small>Next reward <b>₹550</b></small></div>
+      <div class="quest"><div class="quest-label"><span class="quest-icon">✦</span> TODAY'S PLAN</div><b id="quest-title">A taste of the old city</b><p id="quest-text">Visit Chai & Chaat near the bazaar and soak in the morning bustle.</p><div class="quest-progress"><i id="quest-progress"></i></div><small id="quest-count">0 / 3 EXPERIENCES</small></div>
+    </section>
+    <section class="hud-right">
+      <div class="clock-card"><div class="sun-icon" id="sun-icon">☀</div><div><b id="clock">09:42</b><span id="day-label">MONDAY · DAY 12</span></div><div class="clock-divider"></div><div class="weather-mini"><b>☼</b><span>26°</span></div></div>
+      <div class="minimap-wrap"><div class="mini-head"><span>NEARBY</span><span class="mini-north">N ↑</span></div><canvas id="minimap" width="220" height="160"></canvas><div class="map-label">CHOWK BAZAAR</div></div>
+    </section>
+    <div class="bottom-hud">
+      <div class="controls"><div class="keycap">W</div><div class="keycap">A</div><div class="keycap">S</div><div class="keycap">D</div><span>MOVE</span><div class="keycap wide">SHIFT</div><span>SPRINT</span><div class="keycap wide">SPACE</div><span>JUMP</span></div>
+      <div class="action-hint" id="action-hint"><span class="keycap">E</span><span id="hint-text">INTERACT</span></div>
+      <div class="camera-hint"><span class="keycap">C</span> CAMERA <i></i><span id="camera-mode">ORBIT</span></div>
+    </div>
+    <div class="crosshair"><i></i><i></i></div>
+    <div class="toast" id="toast"></div>
+    <div class="panel hidden" id="panel"><button class="close-panel" id="close-panel">×</button><div id="panel-content"></div></div>
+    <div class="modal hidden" id="settings"><div class="modal-card"><button class="close-panel" id="close-settings">×</button><span class="eyebrow">GAME SETTINGS</span><h2>Make it yours.</h2><label>Graphics quality<select id="quality"><option value="high">High · cinematic</option><option value="medium">Balanced</option><option value="low">Performance</option></select></label><label>Outfit<select id="outfit"><option value="teal">Indigo kurta</option><option value="cream">Ivory linen</option><option value="saffron">Saffron cotton</option></select></label><p>Mouse drag to look · Scroll to zoom<br>Press C to switch between orbit & first-person view.</p><button class="primary-btn" id="resume">BACK TO THE CITY</button></div></div>
+    <div class="start-card" id="start-card"><div class="start-kicker">A CITY THAT NEVER STANDS STILL</div><h1>Your day.<br><em>Your India.</em></h1><p>Find your rhythm in a living city of chai stalls, crowded gullies, quiet homes and open roads.</p><button class="primary-btn" id="start-game">ENTER THE CITY <span>→</span></button><div class="start-foot">WASD TO WALK <i></i> E TO EXPLORE <i></i> C TO CHANGE VIEW</div></div>
+    <div class="mobile-controls" id="mobile-controls"><div class="joystick"><span></span></div><button id="mobile-jump">↑</button><button id="mobile-interact">E</button></div>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
